@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Para ti, Gabriela</title>
+<meta name="claude:search" content="Dedicatoria animada a pantalla completa: al tocar, una mariposa azul arma un ramo de lirios y rosas hecho de letras sobre fondo negro, con música suave, y al final aparece un mensaje para Gabriela.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050506">
+<style>
+@font-face{font-family:Letra;src:url(letra.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#050506;color:#ffe8f0;overflow:hidden}
+body{font-family:Letra,"Snell Roundhand",cursive;-webkit-tap-highlight-color:transparent}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;--w:min(100vw,calc((100vh - 210px)*.7826));--w:min(100vw,calc((100dvh - 210px)*.7826))}
+.ramo{position:relative;width:var(--w);aspect-ratio:1080/1380;flex:none;transform:translateY(80px);transition:transform 2.4s cubic-bezier(.4,0,.2,1);-webkit-mask:linear-gradient(transparent,#000 4%,#000 94%,transparent);mask:linear-gradient(transparent,#000 4%,#000 94%,transparent)}
+.ramo video{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.ramo video.on{opacity:1}
+.msg{height:190px;flex:none;text-align:center;line-height:1.05;margin-top:-6px}
+.msg>*{opacity:0;clip-path:inset(-30% 100% -40% -10%)}
+.msg p{font-size:30px}
+.msg h1{font-weight:400;font-size:74px;padding:0 24px;text-shadow:0 0 26px #ff4696b0}
+.fin .ramo{transform:none}
+.fin .msg>*{opacity:1;clip-path:inset(-30% -10% -40% -10%);transition:clip-path 1.3s ease,opacity .4s}
+.fin .msg h1{transition-delay:.6s}
+.fin .msg p:last-child{transition-delay:1.7s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid #ff8fbd;outline-offset:-8px}
+#abrir{position:fixed;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;font-size:44px;background:#050506;transition:opacity .8s}
+#abrir.ya{opacity:0;pointer-events:none}
+#abrir svg{width:120px;overflow:visible}
+#abrir small{font-size:27px;color:#f3a9c6}
+.ala{transform-origin:60px 50px;animation:ala 1.5s ease-in-out infinite alternate}
+@keyframes ala{from{transform:scaleX(1)}to{transform:scaleX(.45)}}
+#otra{position:fixed;right:10px;top:10px;width:48px;height:48px;opacity:0;pointer-events:none;transition:opacity 1s 3s}
+.fin #otra{opacity:.55;pointer-events:auto}
+#otra svg{width:24px;display:block;margin:auto}
+@media (prefers-reduced-motion:reduce){.ala{animation:none}}
+</style>
+</head>
+<body>
+<main id="m">
+  <div class="ramo">
+    <video id="a" src="ramo.mp4" muted playsinline preload="auto" aria-label="Una mariposa azul arma un ramo de lirios y rosas"></video>
+    <video id="b" src="final.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  </div>
+  <div class="msg"><p>Para ti,</p><h1>Gabriela</h1><p>hecho con código y con amor</p></div>
+</main>
+<button id="otra" aria-label="Ver otra vez"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
+<button id="abrir">
+  <svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="g" x1="1" x2="0"><stop stop-color="#78e1ff"/><stop offset=".7" stop-color="#1660eb"/></linearGradient></defs>
+  <g class="ala" fill="url(#g)" stroke="#0b1030" stroke-width="2"><path d="M58 50C40 8 8 2 4 14 2 34 24 56 58 54Z"/><path d="M58 54C32 54 18 66 22 80 30 96 52 82 59 60Z"/><path d="M62 50C80 8 112 2 116 14 118 34 96 56 62 54Z"/><path d="M62 54C88 54 102 66 98 80 90 96 68 82 61 60Z"/></g>
+  <path d="M60 40v34M60 40q-5-12-12-15M60 40q5-12 12-15" stroke="#8a6a5c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <span>Tengo algo para ti</span><small id="pista">toca para abrir</small>
+</button>
+<audio id="s" src="musica.mp3" loop preload="auto"></audio>
+<script>
+{
+const $=i=>document.getElementById(i),a=$('a'),b=$('b'),s=$('s'),m=$('m');
+const ver=()=>{
+  document.body.classList.remove('fin');
+  b.pause();b.classList.remove('on');a.currentTime=0;a.classList.add('on');
+  a.play().catch(()=>{});
+  s.currentTime=0;s.play().catch(()=>{});
+};
+$('abrir').onclick=()=>{
+  // iPhone solo deja arrancar el segundo video si se toco aqui
+  b.play().then(()=>{if(!b.classList.contains('on')){b.pause();b.currentTime=0}}).catch(()=>{});
+  ver();$('abrir').classList.add('ya');
+  setTimeout(()=>$('abrir').style.visibility='hidden',900);
+};
+$('otra').onclick=ver;
+a.ontimeupdate=()=>{if(a.currentTime>13.8)document.body.classList.add('fin')};
+a.onended=()=>{b.currentTime=0;b.play().catch(()=>{});b.classList.add('on')};
+document.addEventListener('visibilitychange',()=>{
+  if($('abrir').style.visibility!=='hidden')return;
+  if(document.hidden)s.pause();else{s.play().catch(()=>{});(b.classList.contains('on')?b:a).play().catch(()=>{})}
+});
+}
+</script>
+</body>
+</html>
